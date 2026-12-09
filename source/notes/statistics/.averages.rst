@@ -257,3 +257,30 @@ Use in inference (rule of thumb)
     Z = \frac{\text{estimate} - \text{null value}}{\mathrm{SE}(\text{estimate})},
 
   and for large samples :math:`Z \approx N(0,1)` (or a :math:`t`-distribution for means when :math:`\sigma` is unknown).
+
+
+Confidence interval for a population proportion (Normal / Wald)
+###############################################################
+
+Let :math:`X \sim \mathrm{Binomial}(n,p)` and :math:`\hat p = X/n`. For large samples
+(e.g. :math:`n\hat p \ge 5` and :math:`n(1-\hat p) \ge 5`), :math:`\hat p` is
+approximately Normal with standard error
+
+.. math::
+
+   \sigma_{\hat p} = \sqrt{\frac{p(1-p)}{n}}.
+
+A two-sided :math:`(1-\alpha)` confidence interval has endpoints
+
+.. math::
+
+   \text{Lower} = \hat p - z_{1-\alpha/2}\,\sigma_{\hat p}, \qquad
+   \text{Upper} = \hat p + z_{1-\alpha/2}\,\sigma_{\hat p},
+
+where :math:`z_{1-\alpha/2}` is the standard Normal critical value (e.g. 1.96 for 95%).
+
+In practice, :math:`p` is unknown, so :math:`\sigma_{\hat p}` is typically estimated by
+
+.. math::
+
+   \widehat{\sigma}_{\hat p} = \sqrt{\frac{\hat p(1-\hat p)}{n}}.
